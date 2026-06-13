@@ -38,7 +38,7 @@ export const navItems: NavItem[] = [
   { label: "Activities", href: "/activities", icon: CalendarClock },
   { label: "Products", href: "/products", icon: Package },
   { label: "Quotes", href: "/quotes", icon: FileText },
-  { label: "Messages", href: "/messages", icon: MessagesSquare },
+  // { label: "Messages", href: "/messages", icon: MessagesSquare }, // hidden until Telegram integration is ready
   { label: "Reports", href: "/reports", icon: BarChart3 },
   { label: "Duplicates", href: "/duplicates", icon: CopyCheck },
   { label: "Users", href: "/settings/users", icon: UserCog, adminOnly: true },
