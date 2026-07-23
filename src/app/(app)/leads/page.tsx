@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Upload } from "lucide-react";
+import { Plus, Search, Upload } from "lucide-react";
 import { requireUser, canWrite } from "@/server/auth/require-user";
 import { listLeads, type LeadFilters } from "@/server/services/leads";
 import { listOrgUsers } from "@/server/services/users";
@@ -35,6 +35,9 @@ export default async function LeadsPage({
         action={
           writable ? (
             <div className="flex items-center gap-2">
+              <Link href="/prospecting/seamless" className={buttonVariants({ variant: "outline" })}>
+                <Search className="h-4 w-4" /> Find with Seamless
+              </Link>
               <Link href="/import?entity=lead" className={buttonVariants({ variant: "outline" })}>
                 <Upload className="h-4 w-4" /> Import
               </Link>
