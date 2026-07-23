@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useFormState, useFormStatus } from "react-dom";
 import { Loader2, Search, UserPlus } from "lucide-react";
 import {
   importSeamlessLeadAction,
@@ -26,8 +26,28 @@ import {
 
 const initialSearchState: SeamlessSearchState = {};
 
+function ImportSubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" size="sm" disabled={pending}>
+      {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+      Add lead
+    </Button>
+  );
+}
+
+function SearchSubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending}>
+      {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+      {pending ? "Searching…" : "Search Seamless"}
+    </Button>
+  );
+}
+
 function ImportLeadButton({ contact }: { contact: SeamlessContact }) {
-  const [state, action, pending] = useActionState<SeamlessImportState, FormData>(
+  const [state, action] = useFormState<SeamlessImportState, FormData>(
     importSeamlessLeadAction,
     {}
   );
@@ -51,17 +71,14 @@ function ImportLeadButton({ contact }: { contact: SeamlessContact }) {
       <input type="hidden" name="title" value={contact.title ?? ""} />
       <input type="hidden" name="linkedin" value={contact.linkedin ?? ""} />
       <input type="hidden" name="industry" value={contact.industries[0] ?? ""} />
-      <Button type="submit" size="sm" disabled={pending}>
-        {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
-        Add lead
-      </Button>
+      <ImportSubmitButton />
       {state.error && <p className="max-w-52 text-xs text-destructive">{state.error}</p>}
     </form>
   );
 }
 
 export function SeamlessContactSearch() {
-  const [state, action, pending] = useActionState(
+  const [state, action] = useFormState(
     searchSeamlessAction,
     initialSearchState
   );
@@ -101,10 +118,7 @@ export function SeamlessContactSearch() {
               </Select>
             </div>
             <div className="md:col-span-2 xl:col-span-5 flex items-center gap-3">
-              <Button type="submit" disabled={pending}>
-                {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-                {pending ? "Searching…" : "Search Seamless"}
-              </Button>
+              <SearchSubmitButton />
               <span className="text-xs text-muted-foreground">
                 Returns up to 10 results. Search uses Seamless Universal Credits.
               </span>
