@@ -16,6 +16,7 @@ import {
   SlidersHorizontal,
   MessagesSquare,
   Sparkles,
+  Search,
   type LucideIcon,
 } from "lucide-react";
 
@@ -32,6 +33,7 @@ export const navItems: NavItem[] = [
   { label: "Assistant", href: "/assistant", icon: Sparkles },
   { label: "Campaigns", href: "/campaigns", icon: Megaphone },
   { label: "Leads", href: "/leads", icon: Users },
+  { label: "Seamless Contacts", href: "/prospecting/seamless", icon: Search },
   { label: "Opportunities", href: "/opportunities", icon: Target },
   { label: "Accounts", href: "/accounts", icon: Building2 },
   { label: "Contacts", href: "/contacts", icon: Contact },
